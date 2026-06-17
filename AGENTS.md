@@ -30,6 +30,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - No `tailwind.config.js` — config is CSS-first
 - Uses `@tailwindcss/postcss` PostCSS plugin
 
+## Skills
+
+Usa siempre /frontend-design cuando requieras diseñar interfaces de usuario
+
 ## Commands
 
 ```bash
