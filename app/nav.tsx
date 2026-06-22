@@ -38,6 +38,12 @@ export default function Nav() {
             Biblioteca
           </Link>
           <Link
+            href="/acerca"
+            className={isActive("/acerca") ? "active" : ""}
+          >
+            Acerca de
+          </Link>
+          <Link
             href="/salon"
             className={isActive("/salon") ? "active" : ""}
           >
@@ -98,6 +104,13 @@ export default function Nav() {
           onClick={closeMenu}
         >
           Biblioteca
+        </Link>
+        <Link
+          href="/acerca"
+          className={isActive("/acerca") ? "active" : ""}
+          onClick={closeMenu}
+        >
+          Acerca de
         </Link>
         <Link
           href="/salon"

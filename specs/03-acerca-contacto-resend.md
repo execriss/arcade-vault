@@ -1,6 +1,6 @@
 # SPEC 03 — Página Acerca de con envío de correo
 
-> **Status:** Aprobado · **Depends on:** 02-home-landing · **Date:** 2026-06-21
+> **Status:** Implementado · **Depends on:** 02-home-landing · **Date:** 2026-06-21
 > **Objective:** Implementar la página Acerca de en `/acerca` con secciones Hero y Contacto, formulario funcional con envío de correo vía Resend (Server Action), rate limiting por IP, y actualizar el nav con el link correspondiente.
 
 ## Scope
