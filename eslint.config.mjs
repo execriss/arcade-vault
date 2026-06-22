@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reference templates (standalone JSX, not part of the app):
+    "references/**",
   ]),
 ]);
 

@@ -1,6 +1,6 @@
 # SPEC 02 — Landing page (Inicio)
 
-> **Status:** Aprobado · **Depends on:** 01-mvp-visual-arcade-vault · **Date:** 2026-06-21
+> **Status:** Implementado · **Depends on:** 01-mvp-visual-arcade-vault · **Date:** 2026-06-21
 > **Objective:** Implementar la página de inicio en `/` con las 7 secciones del template (Hero, Features, Games Preview, Stats, Actividad en Vivo, Precios/FAQ, CTA Final), actualizar el nav con link a Inicio, y mantener la navegación funcional en desktop y mobile.
 
 ## Scope
