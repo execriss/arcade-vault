@@ -17,7 +17,7 @@ export default function Nav() {
   return (
     <>
       <nav className="av-nav">
-        <Link href="/biblioteca" className="logo" onClick={closeMenu}>
+        <Link href="/" className="logo" onClick={closeMenu}>
           <div className="logo-mark" />
           <div className="logo-text neon-cyan">
             ARCADE <span className="neon-magenta">VAULT</span>
@@ -25,6 +25,12 @@ export default function Nav() {
         </Link>
 
         <div className="links">
+          <Link
+            href="/"
+            className={isActive("/") ? "active" : ""}
+          >
+            Inicio
+          </Link>
           <Link
             href="/biblioteca"
             className={isActive("/biblioteca") ? "active" : ""}
@@ -79,6 +85,13 @@ export default function Nav() {
         >
           MENÚ
         </div>
+        <Link
+          href="/"
+          className={isActive("/") ? "active" : ""}
+          onClick={closeMenu}
+        >
+          Inicio
+        </Link>
         <Link
           href="/biblioteca"
           className={isActive("/biblioteca") ? "active" : ""}
