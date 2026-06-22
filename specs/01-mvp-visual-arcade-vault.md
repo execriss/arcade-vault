@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual de Arcade Vault (todas las pantallas)
 
-> **Status:** Aprobado · **Depends on:** — · **Date:** 2026-06-17
+> **Status:** Implementado  · **Depends on:** — · **Date:** 2026-06-17
 > **Objective:** Implementar las 5 pantallas del template (Biblioteca, Detalle, Reproductor, Auth, Salón de la Fama) con navegación, datos mock, estado de usuario vía Context + localStorage, y diseño responsive completo, sin lógica de gameplay real.
 
 ## Scope
