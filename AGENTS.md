@@ -50,6 +50,10 @@ No typecheck script defined. Run `npx tsc --noEmit` manually if needed.
 - `@/*` path alias → project root `./*` (NOT `./src/*`)
 - `CLAUDE.md` delegates to `AGENTS.md` via `@AGENTS.md`
 
+## Playwright (MCP)
+
+- Toda screenshot tomada con el MCP de Playwright debe guardarse dentro de `.playwright-screenshots/`. Pasa siempre el parámetro `filename` con una ruta relativa a ese directorio (p. ej. `.playwright-screenshots/biblioteca-desktop.png`).
+
 ## Workflow
 
 Spec-driven development using `/spec` and `/spec-impl` conventions from `Klerith/fernando-skills`.
