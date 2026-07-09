@@ -13,6 +13,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Local plugins live in `.opencode/plugins/` (plural). They are auto-loaded by OpenCode.
 - `opencode.json` must remain minimal. Do **not** add a top-level `plugins` key; it is unrecognized and will break OpenCode startup.
 - Current plugin: `sound-notification.ts` plays `d:\archivos de programas\kOh5UdeZSea3BrXsNmYo_claudecode-finished.mp3` on `session.idle` and `session.created`.
+- **Agents** live in `.opencode/agents/<name>.md`:
+  - `game-planner` — Evalúa ideas de juegos y decide si encajan en la plataforma (criterios: diversidad de categorías, factibilidad canvas 2D, reconocimiento clásico).
 
 ## Git
 

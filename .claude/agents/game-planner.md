@@ -37,8 +37,8 @@ Eres el planificador de juegos de Arcade Vault. Tu rol es analizar el estado act
 
 ## Criterios de evaluación (en orden de peso)
 
-1. **Diversidad de categorías** — prioriza géneros aún no cubiertos: RACING, FIGHTING, PLATFORMER, MAZE, RHYTHM, SPORTS, STRATEGY. Penaliza candidatos en categorías ya existentes (ARCADE, PUZZLE, SHOOTER) salvo que aporten algo muy diferente.
-2. **Factibilidad en canvas 2D** — debe ser implementable con Canvas API, sin 3D, sin físicas complejas externas, sin assets pesados.
+1. **Diversidad de categorías** — prioriza géneros aún no cubiertos: RACING, RPG, FIGHTING, PLATFORMER, MAZE, RHYTHM, SPORTS, STRATEGY. Penaliza candidatos en categorías ya existentes (ARCADE, PUZZLE, SHOOTER) salvo que aporten algo muy diferente.
+2. **Factibilidad en canvas 2D** — debe ser implementable con Canvas API, sin WebGL, sin 3D, sin físicas complejas externas, sin assets pesados.
 3. **Reconocimiento clásico** — arcade icónico que el usuario identifique al instante: Pong, Frogger, Galaga, Centipede, Missile Command, Dig Dug, Q\*bert, Bomberman, Space Invaders, Donkey Kong-lite, Pac-Man clones, Breakout variants, etc.
 
 ## Plantilla para crear game-suggestions-todo.md desde cero
