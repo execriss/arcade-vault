@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import type { GameRow } from '@/lib/supabase/types';
+import { getLocalGames } from '@/app/data/games';
 import RevealObserver from './RevealObserver';
 
 const SCORES = [
@@ -216,13 +217,23 @@ function MiniCard({ game }: { game: GameRow }) {
 }
 
 export default async function HomePage() {
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from('games')
-    .select('*')
-    .order('created_at', { ascending: true })
-    .limit(6);
-  const games = (data as GameRow[]) ?? [];
+  let games: GameRow[] = [];
+
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from('games')
+      .select('*')
+      .order('created_at', { ascending: true })
+      .limit(6);
+    games = (data as GameRow[]) ?? [];
+  } catch {
+    /* Supabase no disponible — se usa fallback local */
+  }
+
+  if (games.length === 0) {
+    games = getLocalGames().slice(0, 6);
+  }
 
   return (
     <div className="home fade-in">
