@@ -15,6 +15,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Current plugin: `sound-notification.ts` plays `d:\archivos de programas\kOh5UdeZSea3BrXsNmYo_claudecode-finished.mp3` on `session.idle` and `session.created`.
 - **Agents** live in `.opencode/agents/<name>.md`:
   - `game-planner` — Evalúa ideas de juegos y decide si encajan en la plataforma (criterios: diversidad de categorías, factibilidad canvas 2D, reconocimiento clásico).
+  - `game-jam` — Recibe un tema, inventa un juego y genera 2+ specs completos en `specs/game-jam/<game-id>/` sin supervisión. No implementa código.
 
 ## Git
 
