@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import type { GameRow, ScoreRow } from '@/lib/supabase/types';
+import { getLocalGameById } from '@/app/data/games';
 
 export default async function GameDetail({
   params,
@@ -9,21 +10,33 @@ export default async function GameDetail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const supabase = await createClient();
+  let game: GameRow | null = null;
+  let scores: ScoreRow[] = [];
 
-  const [{ data: game }, { data: scores }] = await Promise.all([
-    supabase.from('games').select('*').eq('id', id).single(),
-    supabase
-      .from('scores')
-      .select('*')
-      .eq('game_id', id)
-      .order('score', { ascending: false })
-      .limit(10),
-  ]);
+  try {
+    const supabase = await createClient();
+    const [{ data: gameData }, { data: scoresData }] = await Promise.all([
+      supabase.from('games').select('*').eq('id', id).single(),
+      supabase
+        .from('scores')
+        .select('*')
+        .eq('game_id', id)
+        .order('score', { ascending: false })
+        .limit(10),
+    ]);
+    game = (gameData as GameRow) ?? null;
+    scores = (scoresData as ScoreRow[]) ?? [];
+  } catch {
+    /* Supabase no disponible — se intenta fallback local */
+  }
+
+  if (!game) {
+    game = getLocalGameById(id) ?? null;
+  }
 
   if (!game) notFound();
 
-  const typedGame = game as GameRow;
+  const typedGame = game;
   const typedScores = (scores ?? []) as ScoreRow[];
   const best = typedScores[0]?.score ?? 0;
 

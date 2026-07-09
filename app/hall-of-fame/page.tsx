@@ -1,31 +1,48 @@
 import { createClient } from '@/lib/supabase/server';
 import type { GameRow, ScoreRow } from '@/lib/supabase/types';
+import { getLocalGames } from '@/app/data/games';
 import HallOfFameClient from './HallOfFameClient';
 
 export default async function HallOfFame() {
-  const supabase = await createClient();
+  let typedGames: GameRow[] = [];
 
-  const { data: games } = await supabase
-    .from('games')
-    .select('*')
-    .order('created_at', { ascending: true });
+  try {
+    const supabase = await createClient();
+    const { data: games } = await supabase
+      .from('games')
+      .select('*')
+      .order('created_at', { ascending: true });
+    typedGames = (games as GameRow[]) ?? [];
+  } catch {
+    /* Supabase no disponible — se usa fallback local */
+  }
 
-  const typedGames = (games as GameRow[]) ?? [];
+  if (typedGames.length === 0) {
+    typedGames = getLocalGames();
+  }
+
   const firstGameId = typedGames[0]?.id ?? '';
+  let initialScores: ScoreRow[] = [];
 
-  const { data: initialScores } = firstGameId
-    ? await supabase
+  if (firstGameId) {
+    try {
+      const supabase = await createClient();
+      const { data } = await supabase
         .from('scores')
         .select('*')
         .eq('game_id', firstGameId)
         .order('score', { ascending: false })
-        .limit(12)
-    : { data: [] };
+        .limit(12);
+      initialScores = (data as ScoreRow[]) ?? [];
+    } catch {
+      /* scores vacío en fallback */
+    }
+  }
 
   return (
     <HallOfFameClient
       games={typedGames}
-      initialScores={(initialScores as ScoreRow[]) ?? []}
+      initialScores={initialScores}
       initialTab={firstGameId}
     />
   );
