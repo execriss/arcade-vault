@@ -1,7 +1,6 @@
 ---
 description: Planifica y decide si un juego encaja en Arcade Vault. Usar cuando se propone una nueva idea de juego o hay que elegir entre varias opciones.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
   edit: deny
   bash: ask
