@@ -2,7 +2,7 @@
 description: Planifica y decide si un juego encaja en Arcade Vault. Usar cuando se propone una nueva idea de juego o hay que elegir entre varias opciones.
 mode: subagent
 permission:
-  edit: deny
+  edit: allow
   bash: ask
 ---
 
